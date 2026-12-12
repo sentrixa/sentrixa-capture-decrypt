@@ -20,3 +20,4 @@ app/debug/
 dist/
 keystore
 __pycache__
+key.properties

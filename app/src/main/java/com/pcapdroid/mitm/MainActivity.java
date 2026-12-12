@@ -55,11 +55,11 @@ public class MainActivity extends Activity {
             try {
                 Intent intent = null;
                 try {
-                    intent = getPackageManager().getLaunchIntentForPackage("com.emanuelef.remote_capture");
+                    intent = getPackageManager().getLaunchIntentForPackage("uk.co.sentrixa.capture");
                 } catch (ActivityNotFoundException ignored) {}
 
                 if(intent == null)
-                    intent = getPackageManager().getLaunchIntentForPackage("com.emanuelef.remote_capture.debug");
+                    intent = getPackageManager().getLaunchIntentForPackage("uk.co.sentrixa.capture.debug");
 
                 if(intent != null) {
                     startActivity(intent);

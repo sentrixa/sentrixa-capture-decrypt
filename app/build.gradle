@@ -6,10 +6,15 @@ plugins {
 android {
     signingConfigs {
         release {
-            storeFile file('../keystore')
-            storePassword 'android'
-            keyAlias 'key0'
-            keyPassword 'android'
+            def kp = new Properties()
+            def kf = rootProject.file("key.properties")
+            if (kf.exists()) {
+                kf.withInputStream { kp.load(it) }
+                storeFile file(kp["keystorePath"])
+                storePassword kp["keystorePassword"]
+                keyAlias kp["keyAlias"]
+                keyPassword kp["keyPassword"]
+            }
         }
     }
     compileSdk 34
@@ -19,7 +24,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.pcapdroid.mitm"
+        applicationId "uk.co.sentrixa.capture.mitm"
         minSdk 24
         targetSdk 34
         versionCode 26
@@ -60,7 +65,7 @@ android {
 
     buildTypes {
         release {
-            if (file('../keystore').exists()) {
+            if (rootProject.file("key.properties").exists()) {
                 signingConfig signingConfigs.release
             }
             minifyEnabled false
