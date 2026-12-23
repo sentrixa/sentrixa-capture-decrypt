@@ -28,6 +28,7 @@
         tools:targetApi="m">
 
         <activity
+            android:label="Decrypt"
             android:name=".MainActivity"
             android:launchMode="singleTop"
             android:exported="true">
